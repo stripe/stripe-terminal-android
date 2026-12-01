@@ -3,6 +3,14 @@
 This document details changes made to the SDK by version. The current status
 of each release can be found in the [Support Lifecycle](SUPPORT.md).
 
+## 6.1.0 - 2026-11-30
+
+### Core
+
+#### Fixes
+- Fixes a bug causing WisePad 3 readers to crash if `collectPaymentMethod` is called with a card
+  inserted from the previous transaction when tipping is enabled.
+
 ## 6.0.0 - 2026-10-07
 
 ### Core
