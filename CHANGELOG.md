@@ -3,7 +3,7 @@
 This document details changes made to the SDK by version. The current status
 of each release can be found in the [Support Lifecycle](SUPPORT.md).
 
-## 6.1.0 - 2026-11-30
+## 6.1.0 - 2026-12-01
 
 ### Core
 
