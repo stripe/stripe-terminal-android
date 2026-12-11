@@ -3,7 +3,46 @@
 This document details changes made to the SDK by version. The current status
 of each release can be found in the [Support Lifecycle](SUPPORT.md).
 
-## 6.1.0 - 2026-12-01
+## 6.2.0 - 2026-12-11
+
+### Core
+
+#### New
+- Added support for specifying line items in `AmountDetailsParameters` when creating a PaymentIntent.
+  Read line items from `PaymentIntent.amountDetails.lineItems` in the response from `createPaymentIntent` or `retrievePaymentIntent`.
+- Added simulated reader support for surcharge consent on Stripe Reader S700, WisePOS E, and WisePad 3. Set `SimulatorConfiguration.simulatedSurchargeConsentResult` to simulate the cardholder accepting, declining, or timing out. See [simulated readers](https://docs.stripe.com/terminal/references/testing?terminal-sdk-platform=android#simulated-reader).
+- Preview: Alipay+ support is now available in private preview.
+- Private preview: Added support for specifying money services details when creating a PaymentIntent, including
+  account funding and debt repayment transaction types, sender details, and beneficiary details.
+  * To request access to this feature, please contact [Stripe Support](https://support.stripe.com/).
+- Private preview: Added support for `Terminal.confirmRefund(ConfirmRefundParameters, RefundCallback)` in Apps on
+  Devices. This creates a Refund for a PaymentIntent without collecting a payment method and is subject to change.
+  - To request access to this feature, please contact [Stripe Support](https://support.stripe.com/).
+- `InternetReaderListener` now extends `ReaderListenable`. On smart readers, `onReportReaderEvent` reports
+  `ReaderEvent.CARD_INSERTED` and `ReaderEvent.CARD_REMOVED`. This requires reader software version `2.48` or later.
+  Events report changes to the card slot during a connection: an empty card slot at connect reports nothing, and the
+  SDK re-establishing its connection to the reader reports only a change made in the meantime.
+
+#### Updates
+- When the Stripe API returns an error without a message, `TerminalException.errorMessage` now includes the HTTP
+  status code and the request ID instead of being empty. The error code and `apiError` are unchanged.
+- Errors that a smart reader reports while collecting surcharge consent, such as `CARD_REMOVED`, now keep the
+  reader's error code instead of returning `UNEXPECTED_SDK_ERROR`, matching mobile readers.
+
+#### Fixes
+- Fixed an issue where `cancelSetupIntent` failed with `STRIPE_API_RESPONSE_DECODING_ERROR` if the SetupIntent had a previous setup attempt (for example, after a declined `confirmSetupIntent`), even though the SetupIntent was canceled.
+- Fixed an issue where smart readers returned `CANCELED` instead of `CARD_READ_TIMED_OUT` when surcharge consent timed out.
+
+### Tap to Pay
+
+#### Updates
+- Simulated Tap to Pay shows `surchargeNotice` on the collect screen and the surcharge consent screen on confirm.
+- The surcharge consent screen now slides up from the bottom when it appears and slides down when it closes.
+
+#### Fixes
+- Fixed an issue where canceling [`confirmPaymentIntent`](https://stripe.dev/stripe-terminal-android/core/com.stripe.stripeterminal/-terminal/confirm-payment-intent.html) while surcharge consent was displayed left the consent screen open. Canceling now dismisses the consent screen.
+
+## 6.1.0 - 2026-11-30
 
 ### Core
 

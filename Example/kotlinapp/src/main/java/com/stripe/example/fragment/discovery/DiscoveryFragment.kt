@@ -165,16 +165,9 @@ class DiscoveryFragment :
     }
 
     private fun checkPermission(discoveryMethod: DiscoveryMethod): Boolean {
-        val locationPermission = Manifest.permission.ACCESS_COARSE_LOCATION
-
-        val ungrantedPermissions = buildList {
-            if (!isGranted(locationPermission)) add(locationPermission)
-
-            if (discoveryMethod == DiscoveryMethod.BLUETOOTH_SCAN && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                if (!isGranted(Manifest.permission.BLUETOOTH_SCAN)) add(Manifest.permission.BLUETOOTH_SCAN)
-                if (!isGranted(Manifest.permission.BLUETOOTH_CONNECT)) add(Manifest.permission.BLUETOOTH_CONNECT)
-            }
-        }.toTypedArray()
+        val ungrantedPermissions = requiredPermissions(discoveryMethod, Build.VERSION.SDK_INT)
+            .filterNot(::isGranted)
+            .toTypedArray()
 
         return if (ungrantedPermissions.isNotEmpty()) {
             // If we don't have all the required permissions yet, request them before doing anything else.
@@ -203,6 +196,21 @@ class DiscoveryFragment :
         private const val SIMULATED_KEY = "simulated"
 
         const val TAG = "com.stripe.example.fragment.discovery.DiscoveryFragment"
+
+        internal fun requiredPermissions(discoveryMethod: DiscoveryMethod, sdkInt: Int): List<String> = buildList {
+            // Coarse location is sufficient for SDK location reporting.
+            add(Manifest.permission.ACCESS_COARSE_LOCATION)
+            if (discoveryMethod == DiscoveryMethod.BLUETOOTH_SCAN) {
+                if (sdkInt >= Build.VERSION_CODES.S) {
+                    add(Manifest.permission.BLUETOOTH_SCAN)
+                    add(Manifest.permission.BLUETOOTH_CONNECT)
+                } else {
+                    // Android 11 and earlier require fine location for BLE scanning, independently
+                    // of the SDK's location reporting requirement.
+                    add(Manifest.permission.ACCESS_FINE_LOCATION)
+                }
+            }
+        }
 
         fun newInstance(simulated: Boolean, discoveryMethod: DiscoveryMethod): DiscoveryFragment {
             return DiscoveryFragment().also {
