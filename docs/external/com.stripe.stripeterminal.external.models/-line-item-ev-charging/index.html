@@ -1,0 +1,244 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>LineItemEvCharging</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Stripe Terminal Android SDK (v6.2.0)
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Stripe Terminal Android SDK (v6.2.0)
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="external::com.stripe.stripeterminal.external.models/LineItemEvCharging///PointingToDeclaration//1255199810">
+  <div class="breadcrumbs"><a href="../../index.html">external</a><span class="delimiter">/</span><a href="../index.html">com.stripe.stripeterminal.external.models</a><span class="delimiter">/</span><span class="current">LineItemEvCharging</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Line</span><wbr><span>Item</span><wbr><span>Ev</span><wbr><span><span>Charging</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="kotlinx.serialization/Serializable///PointingToDeclaration/"><span class="token annotation builtin">Serializable</span></span></div></div><span class="token keyword">data </span><span class="token keyword">class </span><a href="index.html">LineItemEvCharging</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>connectorType<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>maximumPowerDispensedKw<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>chargingPowerOutputCapacityKw<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>chargingStartedAt<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>chargingEndedAt<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>estimatedRangeAdded<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>estimatedRangeLeft<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>carbonFootprintAvoidedGramsCo2<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <span data-unresolved-link="java.io/Serializable///PointingToDeclaration/">Serializable</span></div><p class="paragraph">EV charging data for a line item.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1304138263%2FConstructors%2F1255199810" anchor-label="LineItemEvCharging" id="-1304138263%2FConstructors%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-line-item-ev-charging.html"><span>Line</span><wbr><span>Item</span><wbr><span>Ev</span><wbr><span><span>Charging</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1304138263%2FConstructors%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">connectorType<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">maximumPowerDispensedKw<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">chargingPowerOutputCapacityKw<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">chargingStartedAt<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">chargingEndedAt<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">estimatedRangeAdded<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">estimatedRangeLeft<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">carbonFootprintAvoidedGramsCo2<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="2128771070%2FProperties%2F1255199810" anchor-label="carbonFootprintAvoidedGramsCo2" id="2128771070%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="carbon-footprint-avoided-grams-co2.html"><span>carbon</span><wbr><span>Footprint</span><wbr><span>Avoided</span><wbr><span>Grams</span><wbr><span><span>Co2</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2128771070%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="carbon-footprint-avoided-grams-co2.html">carbonFootprintAvoidedGramsCo2</a><span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The carbon footprint avoided by the session, in grams of CO2.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2059858412%2FProperties%2F1255199810" anchor-label="chargingEndedAt" id="-2059858412%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="charging-ended-at.html"><span>charging</span><wbr><span>Ended</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2059858412%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="charging-ended-at.html">chargingEndedAt</a><span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The session end time, in seconds since the Unix epoch.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="12232117%2FProperties%2F1255199810" anchor-label="chargingPowerOutputCapacityKw" id="12232117%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="charging-power-output-capacity-kw.html"><span>charging</span><wbr><span>Power</span><wbr><span>Output</span><wbr><span>Capacity</span><wbr><span><span>Kw</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="12232117%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="charging-power-output-capacity-kw.html">chargingPowerOutputCapacityKw</a><span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The station power output capacity, in kilowatts.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="630829805%2FProperties%2F1255199810" anchor-label="chargingStartedAt" id="630829805%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="charging-started-at.html"><span>charging</span><wbr><span>Started</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="630829805%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="charging-started-at.html">chargingStartedAt</a><span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The session start time, in seconds since the Unix epoch.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-139427607%2FProperties%2F1255199810" anchor-label="connectorType" id="-139427607%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="connector-type.html"><span>connector</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-139427607%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="connector-type.html">connectorType</a><span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The connector used for the charging session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="534779825%2FProperties%2F1255199810" anchor-label="estimatedRangeAdded" id="534779825%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="estimated-range-added.html"><span>estimated</span><wbr><span>Range</span><wbr><span><span>Added</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="534779825%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="estimated-range-added.html">estimatedRangeAdded</a><span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The estimated distance added to the vehicle, in kilometers or miles.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="41330210%2FProperties%2F1255199810" anchor-label="estimatedRangeLeft" id="41330210%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="estimated-range-left.html"><span>estimated</span><wbr><span>Range</span><wbr><span><span>Left</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="41330210%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="estimated-range-left.html">estimatedRangeLeft</a><span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The estimated distance remaining, in kilometers or miles.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1535338946%2FProperties%2F1255199810" anchor-label="maximumPowerDispensedKw" id="1535338946%2FProperties%2F1255199810" data-filterable-set=":terminalsdk:external/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":terminalsdk:external/main" data-filterable-set=":terminalsdk:external/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="maximum-power-dispensed-kw.html"><span>maximum</span><wbr><span>Power</span><wbr><span>Dispensed</span><wbr><span><span>Kw</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1535338946%2FProperties%2F1255199810"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":terminalsdk:external/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="maximum-power-dispensed-kw.html">maximumPowerDispensedKw</a><span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The maximum power dispensed during the session, in kilowatts.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

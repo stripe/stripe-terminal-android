@@ -48,9 +48,11 @@ android {
 val androidxLifecycleVersion = "2.6.2"
 val kotlinCoroutinesVersion = "1.7.3"
 val retrofitVersion = "2.11.0"
-val stripeTerminalVersion = "6.1.0"
+val stripeTerminalVersion = "6.2.0"
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.activity:activity:1.9.0")
     implementation("androidx.appcompat:appcompat:1.6.1")

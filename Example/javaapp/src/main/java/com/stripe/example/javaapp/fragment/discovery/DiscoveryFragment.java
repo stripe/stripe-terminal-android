@@ -221,31 +221,37 @@ public class DiscoveryFragment extends Fragment implements LocationSelectionCont
     }
 
     private boolean checkPermission(DiscoveryMethod discoveryMethod) {
-        String locationPermission = Manifest.permission.ACCESS_COARSE_LOCATION;
-
         List<String> ungrantedPermissions = new ArrayList<>();
-        if (!isGranted(locationPermission)) {
-            ungrantedPermissions.add(locationPermission);
-        }
-
-        if (discoveryMethod == DiscoveryMethod.BLUETOOTH_SCAN && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (!isGranted(Manifest.permission.BLUETOOTH_SCAN)) {
-                ungrantedPermissions.add(Manifest.permission.BLUETOOTH_SCAN);
-            }
-            if (!isGranted(Manifest.permission.BLUETOOTH_CONNECT)) {
-                ungrantedPermissions.add(Manifest.permission.BLUETOOTH_CONNECT);
+        for (String permission : requiredPermissions(discoveryMethod, Build.VERSION.SDK_INT)) {
+            if (!isGranted(permission)) {
+                ungrantedPermissions.add(permission);
             }
         }
 
         if (!ungrantedPermissions.isEmpty()) {
             // If we don't have all the required permissions yet, request them before doing anything else.
-            String[] ungrantedPermissionsArray = new String[ungrantedPermissions.size()];
-            ungrantedPermissionsArray = ungrantedPermissions.toArray(ungrantedPermissionsArray);
-            requestPermissionLauncher.launch(ungrantedPermissionsArray);
+            requestPermissionLauncher.launch(ungrantedPermissions.toArray(new String[0]));
             return false;
         } else {
             return true;
         }
+    }
+
+    static List<String> requiredPermissions(DiscoveryMethod discoveryMethod, int sdkInt) {
+        List<String> permissions = new ArrayList<>();
+        // Coarse location is sufficient for SDK location reporting.
+        permissions.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+        if (discoveryMethod == DiscoveryMethod.BLUETOOTH_SCAN) {
+            if (sdkInt >= Build.VERSION_CODES.S) {
+                permissions.add(Manifest.permission.BLUETOOTH_SCAN);
+                permissions.add(Manifest.permission.BLUETOOTH_CONNECT);
+            } else {
+                // Android 11 and earlier require fine location for BLE scanning, independently
+                // of the SDK's location reporting requirement.
+                permissions.add(Manifest.permission.ACCESS_FINE_LOCATION);
+            }
+        }
+        return permissions;
     }
 
     private boolean isGranted(String permission) {
