@@ -42,7 +42,7 @@ of each release can be found in the [Support Lifecycle](SUPPORT.md).
 #### Fixes
 - Fixed an issue where canceling [`confirmPaymentIntent`](https://stripe.dev/stripe-terminal-android/core/com.stripe.stripeterminal/-terminal/confirm-payment-intent.html) while surcharge consent was displayed left the consent screen open. Canceling now dismisses the consent screen.
 
-## 6.1.0 - 2026-11-30
+## 6.1.0 - 2026-12-01
 
 ### Core
 
