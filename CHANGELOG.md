@@ -175,7 +175,7 @@ of each release can be found in the [Support Lifecycle](SUPPORT.md).
 ### Tap to Pay
 
 #### New
-- Added JCB payment method support in Japan for Tap to Pay on Android.
+- Added JCB payment method support in Japan, Canada, Australia, and New Zealand for Tap to Pay on Android.
 
 #### Fixes
 - Fixed an issue causing PIN collections to fail on Tap to Pay on Android for certain device models. Fixes [issue 722](https://github.com/stripe/stripe-terminal-android/issues/722).
